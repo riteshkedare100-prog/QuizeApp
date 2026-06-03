@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<style>
+
+body{
+    background:#f4f4f4;
+    font-family:Arial;
+}
+
+.container{
+    width:800px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin:20px 0;
+    border-radius:10px;
+    box-shadow:0 0 10px #ddd;
+}
+
+button{
+    padding:10px 20px;
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Online Quiz</h1>
+
+<form method="POST">
+
+{% csrf_token %}
+
+{% for q in questions %}
+
+<div class="card">
+
+<h3>{{ q.question }}</h3>
+
+<label>
+<input type="radio" name="{{ q.id }}" value="{{ q.option1 }}">
+{{ q.option1 }}
+</label>
+
+<br><br>
+
+<label>
+<input type="radio" name="{{ q.id }}" value="{{ q.option2 }}">
+{{ q.option2 }}
+</label>
+
+<br><br>
+
+<label>
+<input type="radio" name="{{ q.id }}" value="{{ q.option3 }}">
+{{ q.option3 }}
+</label>
+
+<br><br>
+
+<label>
+<input type="radio" name="{{ q.id }}" value="{{ q.option4 }}">
+{{ q.option4 }}
+</label>
+
+</div>
+
+{% endfor %}
+
+<button type="submit">Submit Quiz</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
+
